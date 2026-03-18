@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Meme Generator</h1>
+    </header>
+
+    <main>
+        <section aria-label="Search Images">
+            <label for="search">Search image:</label>
+            <input type="text" id="search" placeholder="Search image..." aria-label="Search for meme image">
+            <button onclick="searchImage()" aria-label="Search Images">Search</button>
+        </section>
+
+        <section id="image-container" aria-label="Search Results"></section>
+
+        <section aria-label="Meme Text Inputs">
+            <label for="topText">Top text:</label>
+            <input type="text" id="topText" placeholder="Top text" aria-label="Top text for meme">
+
+            <label for="bottomText">Bottom text:</label>
+            <input type="text" id="bottomText" placeholder="Bottom text" aria-label="Bottom text for meme">
+
+            <button onclick="generateMeme()" aria-label="Generate Meme">Generate Meme</button>
+        </section>
+
+        <section id="meme-container" aria-label="Generated Meme"></section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

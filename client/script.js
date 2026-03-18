@@ -8,23 +8,25 @@ async function searchImage() {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/api/images?q=${query}`);
+        const accessKey = "XKdmVVycGkSdfxsqoqycHZnr_oNhhDkIYzxTUXVaPyE";
+        const res = await fetch(`https://api.unsplash.com/search/photos?query=${query}&per_page=12&client_id=${accessKey}`);
         if (!res.ok) throw new Error("Image API error");
 
         const data = await res.json();
-        if (!data || data.length === 0) {
+        const images = data.results;
+        if (!images || images.length === 0) {
             document.getElementById('image-container').innerHTML = "<p>No images found!</p>";
             return;
         }
 
         const container = document.getElementById('image-container');
         container.innerHTML = "";
-        data.forEach((img, index) => {
+        images.forEach((img, index) => {
             const imageElem = document.createElement('img');
-            imageElem.src = img.urls.regular;
+            imageElem.src = img.urls.small;
             imageElem.alt = img.alt_description || `Search image ${index + 1}`;
             if (index === 0) {
-                currentImage = img.urls.regular;
+                currentImage = img.urls.small;
                 imageElem.classList.add("selected");
             }
             container.appendChild(imageElem);
